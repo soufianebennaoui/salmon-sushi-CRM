@@ -12,6 +12,7 @@ function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [activeTab, setActiveTab] = useState('dashboard');
   const [theme, setTheme] = useState('dark');
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   
   useEffect(() => {
     if (theme === 'dark') {
@@ -69,8 +70,6 @@ function App() {
         return <OrderManagement ordersData={ordersData} />;
       case 'customers':
         return <Customers customersData={customersData} />;
-      case 'ramadan':
-        return <RamadanModule />;
       case 'inventory':
         return <Inventory inventoryData={inventoryData} />;
       case 'admin':
@@ -98,9 +97,18 @@ function App() {
   return (
     <div className={`${theme} font-sans`}>
       <div className="flex h-screen bg-gray-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-50 overflow-hidden transition-colors duration-200">
-        <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+        <Sidebar
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          isOpen={isSidebarOpen}
+          onClose={() => setIsSidebarOpen(false)}
+        />
         <div className="flex-1 flex flex-col h-screen overflow-hidden">
-          <Header theme={theme} toggleTheme={toggleTheme} />
+          <Header
+            theme={theme}
+            toggleTheme={toggleTheme}
+            onToggleSidebar={() => setIsSidebarOpen(prev => !prev)}
+          />
           <main className="flex-1 overflow-x-hidden overflow-y-auto bg-gray-50 dark:bg-zinc-950 p-6 transition-colors duration-200">
             <div className="max-w-7xl mx-auto">
               {renderContent()}
